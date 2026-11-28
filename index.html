@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#123d2b">
+<title>KUKU SMART</title>
+<style>
+:root{--green:#164b34;--green2:#216b48;--lime:#c9ef76;--bg:#f4f7f3;--ink:#17251d;--muted:#718078;--line:#e4ebe5;--white:#fff;--orange:#f4a340;--red:#d85d52}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink)}
+button,input,select{font:inherit}button{cursor:pointer}
+.app{max-width:520px;margin:auto;min-height:100vh;background:var(--bg);padding-bottom:84px}
+.top{background:linear-gradient(145deg,#103b29,#216747);color:white;padding:22px 18px 25px;border-radius:0 0 26px 26px}
+.toprow{display:flex;justify-content:space-between;align-items:center}
+.brand{display:flex;align-items:center;gap:10px}.logo{width:42px;height:42px;border-radius:14px;background:var(--lime);color:#17452f;display:grid;place-items:center;font-size:24px}
+.brand strong{font-size:18px;letter-spacing:1px}.brand small{display:block;color:#c5ddce;font-size:11px}
+.iconbtn{border:1px solid #ffffff40;background:#ffffff18;color:white;border-radius:12px;padding:9px}
+.greeting{margin-top:24px}.greeting small{color:#c9dfd0}.greeting h1{margin:5px 0;font-size:25px;line-height:1.2}.greeting p{margin:6px 0 0;color:#d5e7da;font-size:13px}
+main{padding:17px 16px}
+.sectionhead{display:flex;justify-content:space-between;align-items:center;margin:5px 0 12px}.sectionhead h2{font-size:17px;margin:0}.muted{color:var(--muted);font-size:12px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:-2px}
+.stat{background:white;border:1px solid var(--line);border-radius:17px;padding:14px;box-shadow:0 3px 12px #183d2410}
+.stat .ico{font-size:20px}.stat b{display:block;font-size:24px;margin:7px 0 0}.stat span{font-size:12px;color:var(--muted)}
+.card{background:white;border:1px solid var(--line);border-radius:18px;padding:15px;margin:12px 0;box-shadow:0 3px 12px #183d2409}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.pill{background:#eaf5e9;color:#286444;border-radius:30px;padding:5px 9px;font-size:11px;font-weight:700}
+.quick{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.quick button,.choice{border:1px solid var(--line);background:white;border-radius:16px;padding:15px;text-align:left;color:var(--ink)}
+.quick button strong{display:block;margin-top:8px;font-size:13px}.quick button span{font-size:22px}
+.banner{background:#eaf3e8;border-radius:18px;padding:15px;display:flex;gap:12px;align-items:center}
+.banner .big{font-size:29px}.banner p{font-size:12px;color:#52665a;margin:4px 0 0}
+.bottom{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(520px,100%);background:#fff;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding:8px 4px calc(8px + env(safe-area-inset-bottom));z-index:5}
+.bottom button{border:0;background:none;color:#819087;font-size:10px;padding:5px 0}.bottom button span{display:block;font-size:20px;margin-bottom:3px}.bottom button.active{color:var(--green);font-weight:800}
+.page{display:none}.page.active{display:block}
+h3{font-size:15px;margin:0 0 10px}.field{margin:12px 0}.field label{display:block;font-size:12px;color:#5f6d64;margin-bottom:6px;font-weight:650}
+.field input,.field select{width:100%;padding:12px;border:1px solid #dce5dd;border-radius:12px;background:#fbfdfb;outline:none;color:var(--ink)}
+.btn{border:0;border-radius:13px;padding:12px 15px;background:var(--green);color:white;font-weight:750;width:100%;margin-top:8px}
+.btn.secondary{background:#edf4ee;color:var(--green)}.btn.small{width:auto;padding:9px 12px;font-size:12px;margin:0}
+.tabs{display:flex;gap:8px;margin:12px 0}.tabs button{flex:1;border:1px solid var(--line);background:white;padding:11px;border-radius:12px;color:#66736a;font-size:12px;font-weight:700}.tabs button.active{background:var(--green);color:white;border-color:var(--green)}
+.listitem{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}.listitem:last-child{border:0}
+.listitem small{display:block;color:var(--muted);font-size:11px;margin-top:3px}
+.notice{background:#fff7e9;border:1px solid #f4e3c3;border-radius:14px;padding:12px;font-size:12px;color:#79521c;margin:10px 0}
+.empty{text-align:center;padding:24px 10px;color:var(--muted);font-size:13px}
+.gamebox{background:linear-gradient(135deg,#30204e,#61468b);color:white;border-radius:18px;padding:18px;margin:12px 0}.gamebox p{font-size:12px;color:#e1d9ee}
+.toast{position:fixed;bottom:85px;left:50%;transform:translateX(-50%);background:#183e2b;color:white;padding:11px 16px;border-radius:30px;font-size:12px;opacity:0;pointer-events:none;transition:.2s;z-index:9}.toast.show{opacity:1}
+footer{text-align:center;color:#8b978f;font-size:10px;padding:20px}
+@media(min-width:520px){body{padding:16px 0}.app{border-radius:26px;overflow:hidden;box-shadow:0 12px 45px #1b38251c}.bottom{bottom:16px;border-radius:0 0 26px 26px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top">
+ <div class="toprow">
+  <div class="brand"><div class="logo">🐔</div><div><strong>KUKU SMART</strong><small>Msaidizi wako wa ufugaji</small></div></div>
+  <button class="iconbtn" onclick="showToast('Vikumbusho vitaonekana hapa.')">🔔</button>
+ </div>
+ <div class="greeting"><small>KARIBU MFUGAJI 👋</small><h1>Fuga kwa maarifa.<br>Pata matokeo bora.</h1><p>Simamia kuku wako sehemu moja.</p></div>
+</header>
+<main>
+<section id="home" class="page active">
+ <div class="sectionhead"><h2>Muhtasari wa shamba</h2><span class="pill">Leo</span></div>
+ <div class="stats">
+  <div class="stat"><div class="ico">🐓</div><b id="totalBirds">0</b><span>Jumla ya kuku</span></div>
+  <div class="stat"><div class="ico">🥚</div><b id="eggCount">0</b><span>Mayai yaliyopo</span></div>
+  <div class="stat"><div class="ico">🐣</div><b id="chickCount">0</b><span>Vifaranga</span></div>
+  <div class="stat"><div class="ico">💉</div><b id="vaxCount">0</b><span>Ratiba zilizowekwa</span></div>
+ </div>
+ <div class="sectionhead" style="margin-top:22px"><h2>Anza hapa</h2><span class="muted">Chagua huduma</span></div>
+ <div class="quick">
+  <button onclick="openPage('farm')"><span>🐔</span><strong>Shamba langu</strong></button>
+  <button onclick="openPage('health')"><span>💉</span><strong>Chanjo na afya</strong></button>
+  <button onclick="openPage('eggs')"><span>🥚</span><strong>Mayai na kuatamia</strong></button>
+  <button onclick="openPage('games')"><span>🎮</span><strong>Kuku Games</strong></button>
+ </div>
+ <div class="sectionhead" style="margin-top:22px"><h2>Kumbusho la leo</h2></div>
+ <div class="banner"><div class="big">📅</div><div><strong>Usisahau kufuatilia kuku wako</strong><p>Weka kumbukumbu za chanjo, mayai na afya ili kupata ratiba sahihi.</p></div></div>
+ <div class="notice">ℹ️ Hii ni prototype. Ratiba za chanjo na tiba zitahitaji kuthibitishwa na mtaalamu wa mifugo wa eneo lako.</div>
+</section>
+
+<section id="farm" class="page">
+ <div class="sectionhead"><h2>Shamba langu</h2><span class="pill">Taarifa</span></div>
+ <div class="tabs"><button class="active" onclick="setFarmType('kienyeji',this)">Kienyeji</button><button onclick="setFarmType('kisasa',this)">Kisasa</button></div>
+ <div class="card">
+  <h3>Ingiza idadi ya kuku</h3>
+  <div class="field"><label>Majike</label><input id="hens" type="number" min="0" value="0"></div>
+  <div class="field"><label>Madume</label><input id="roosters" type="number" min="0" value="0"></div>
+  <div class="field"><label>Vifaranga</label><input id="chicks" type="number" min="0" value="0"></div>
+  <div class="field"><label>Mayai yaliyopo</label><input id="eggs" type="number" min="0" value="0"></div>
+  <div class="field"><label>Kuku wanaotamia</label><input id="broody" type="number" min="0" value="0"></div>
+  <div class="field"><label>Aina ya kuku wa kisasa (kama umechagua kisasa)</label><select id="modernType"><option>Broiler (nyama)</option><option>Layer (mayai)</option></select></div>
+  <button class="btn" onclick="saveFarm()">Hifadhi taarifa za shamba</button>
+ </div>
+ <div class="card"><div class="row"><strong>Jumla ya kuku</strong><b id="farmTotal">0</b></div><p class="muted">Taarifa zako zinahifadhiwa kwenye simu hii.</p></div>
+</section>
+
+<section id="health" class="page">
+ <div class="sectionhead"><h2>Chanjo na afya</h2><span class="pill">Ratiba</span></div>
+ <div class="notice">Ratiba hutegemea aina ya kuku, umri, historia ya chanjo na magonjwa yanayopatikana eneo lako. Hakiki na afisa mifugo kabla ya kutumia.</div>
+ <div class="card">
+  <h3>Ongeza kumbusho</h3>
+  <div class="field"><label>Kazi / chanjo</label><input id="vaxName" placeholder="Mfano: Kukagua afya ya kuku"></div>
+  <div class="field"><label>Tarehe</label><input id="vaxDate" type="date"></div>
+  <button class="btn" onclick="addVax()">Hifadhi kumbusho</button>
+ </div>
+ <div class="card"><h3>Vikumbusho vyako</h3><div id="vaxList" class="empty">Bado hujaweka kumbusho.</div></div>
+</section>
+
+<section id="eggs" class="page">
+ <div class="sectionhead"><h2>Mayai na kuatamia</h2><span class="pill">Ufuatiliaji</span></div>
+ <div class="card">
+  <h3>Rekodi ya kuatamia</h3>
+  <div class="field"><label>Tarehe kuku alianza kuatamia</label><input type="date" id="broodDate"></div>
+  <div class="field"><label>Idadi ya mayai</label><input type="number" id="broodEggs" min="1" placeholder="Mfano: 12"></div>
+  <button class="btn" onclick="saveBrood()">Hesabu tarehe ya kuanguliwa</button>
+  <div id="broodResult"></div>
+ </div>
+ <div class="card"><h3>Jambo la kujua</h3><p class="muted">Mayai ya kuku kwa kawaida huanguliwa baada ya takribani siku 21 za kuatamiwa. Hali ya joto, unyevunyevu na afya ya mayai vinaweza kuathiri matokeo.</p></div>
+</section>
+
+<section id="games" class="page">
+ <div class="sectionhead"><h2>Kuku Games</h2><span class="pill">Michezo 5</span></div>
+ <div class="gamebox"><div style="font-size:34px">🎮 🐣</div><h2>Burudani ya mfugaji!</h2><p>Michezo mitano itajengwa hapa. Kwa sasa tunaandaa nafasi zake; utatuelekeza jinsi kila mchezo utakavyochezwa.</p></div>
+ <div class="card"><div class="listitem"><div><b>Game 1</b><small>Itatangazwa baadaye</small></div><span>🔒</span></div><div class="listitem"><div><b>Game 2</b><small>Itatangazwa baadaye</small></div><span>🔒</span></div><div class="listitem"><div><b>Game 3</b><small>Itatangazwa baadaye</small></div><span>🔒</span></div><div class="listitem"><div><b>Game 4</b><small>Itatangazwa baadaye</small></div><span>🔒</span></div><div class="listitem"><div><b>Game 5</b><small>Itatangazwa baadaye</small></div><span>🔒</span></div></div>
+</section>
+
+<section id="profile" class="page">
+ <div class="sectionhead"><h2>Wasifu na mipangilio</h2></div>
+ <div class="card">
+  <div class="field"><label>Jina la mfugaji (hiari)</label><input id="owner" placeholder="Andika jina lako"></div>
+  <div class="field"><label>Jina la shamba (hiari)</label><input id="farmName" placeholder="Mfano: Shamba la Amani"></div>
+  <button class="btn" onclick="saveProfile()">Hifadhi wasifu</button>
+ </div>
+ <div class="card"><h3>Kuhusu KUKU SMART</h3><p class="muted">Toleo la kwanza la majaribio. Baadhi ya huduma za mtandaoni, usawazishaji na akaunti bado hazijaunganishwa.</p><button class="btn secondary" onclick="resetData()">Futa data za majaribio</button></div>
+</section>
+<footer>KUKU SMART • Prototype v1.0</footer>
+</main>
+<nav class="bottom">
+ <button class="active" data-page="home" onclick="openPage('home')"><span>⌂</span>Nyumbani</button>
+ <button data-page="farm" onclick="openPage('farm')"><span>🐓</span>Shamba</button>
+ <button data-page="health" onclick="openPage('health')"><span>💉</span>Afya</button>
+ <button data-page="profile" onclick="openPage('profile')"><span>☰</span>Zaidi</button>
+</nav>
+<div id="toast" class="toast"></div>
+</div>
+<script>
+const defaults={type:'kienyeji',hens:0,roosters:0,chicks:0,eggs:0,broody:0,vax:[],brood:null,owner:'',farmName:''};
+let data={...defaults,...JSON.parse(localStorage.getItem('kukuSmart')||'{}')};
+function persist(){localStorage.setItem('kukuSmart',JSON.stringify(data));updateUI()}
+function showToast(msg){let t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200)}
+function openPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.bottom button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo(0,0)}
+function setFarmType(type,btn){data.type=type;document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');document.getElementById('modernType').parentElement.style.display=type==='kisasa'?'block':'none';persist()}
+function saveFarm(){['hens','roosters','chicks','eggs','broody'].forEach(k=>data[k]=Math.max(0,Number(document.getElementById(k).value)||0));data.modernType=document.getElementById('modernType').value;persist();showToast('Taarifa za shamba zimehifadhiwa')}
+function addVax(){let name=document.getElementById('vaxName').value.trim(),date=document.getElementById('vaxDate').value;if(!name||!date){showToast('Jaza kazi na tarehe kwanza');return}data.vax.push({name,date});document.getElementById('vaxName').value='';document.getElementById('vaxDate').value='';persist();showToast('Kumbusho limehifadhiwa')}
+function saveBrood(){let date=document.getElementById('broodDate').value,eggs=Number(document.getElementById('broodEggs').value);if(!date||eggs<1){showToast('Weka tarehe na idadi ya mayai');return}let hatch=new Date(date+'T12:00:00');hatch.setDate(hatch.getDate()+21);data.brood={date,eggs,hatch:hatch.toISOString().slice(0,10)};persist();renderBrood();showToast('Taarifa za kuatamia zimehifadhiwa')}
+function saveProfile(){data.owner=document.getElementById('owner').value;data.farmName=document.getElementById('farmName').value;persist();showToast('Wasifu umehifadhiwa')}
+function resetData(){if(confirm('Una uhakika unataka kufuta taarifa zote zilizohifadhiwa kwenye simu hii?')){localStorage.removeItem('kukuSmart');data={...defaults};updateUI();showToast('Data zimefutwa')}}
+function renderBrood(){let el=document.getElementById('broodResult');el.innerHTML=data.brood?`<div class="notice">🥚 Mayai: <b>${data.brood.eggs}</b><br>Yalianza kuatamiwa: <b>${data.brood.date}</b><br>Tarehe inayokadiriwa kuanguliwa: <b>${data.brood.hatch}</b></div>`:''}
+function updateUI(){let total=data.hens+data.roosters+data.chicks;document.getElementById('totalBirds').textContent=total;document.getElementById('eggCount').textContent=data.eggs;document.getElementById('chickCount').textContent=data.chicks;document.getElementById('vaxCount').textContent=data.vax.length;document.getElementById('farmTotal').textContent=total;
+ ['hens','roosters','chicks','eggs','broody'].forEach(k=>document.getElementById(k).value=data[k]||0);
+ document.getElementById('modernType').parentElement.style.display=data.type==='kisasa'?'block':'none';
+ document.querySelectorAll('.tabs button').forEach((b,i)=>b.classList.toggle('active',(i===0&&data.type==='kienyeji')||(i===1&&data.type==='kisasa')));
+ document.getElementById('vaxList').innerHTML=data.vax.length?data.vax.map((v,i)=>`<div class="listitem"><div><b>${escapeHtml(v.name)}</b><small>${v.date}</small></div><button class="btn small secondary" onclick="deleteVax(${i})">Ondoa</button></div>`).join(''):'<div class="empty">Bado hujaweka kumbusho.</div>';
+ document.getElementById('owner').value=data.owner||'';document.getElementById('farmName').value=data.farmName||'';renderBrood()
+}
+function deleteVax(i){data.vax.splice(i,1);persist();showToast('Kumbusho limeondolewa')}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+updateUI();
+</script>
+</body></html>
